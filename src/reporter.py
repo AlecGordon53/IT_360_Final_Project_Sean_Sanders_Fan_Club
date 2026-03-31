@@ -5,7 +5,7 @@ Uses an OpenAI-compatible API (configurable via environment variables) pointed
 at the school's Sushi AI server (http://sushi.it.ilstu.edu:8080).
 
 Environment variables:
-  AI_BASE_URL  - Base URL for the AI server (default: http://sushi.it.ilstu.edu:8080/v1)
+  AI_BASE_URL  - Base URL for the AI server (default: http://sushi.it.ilstu.edu:8080/api)
   AI_API_KEY   - API key for authentication (default: empty, may not be required)
   AI_MODEL     - Model name to use (default: qwen3-vl:235b)
 """
@@ -82,7 +82,7 @@ def analyze_with_ai(diff, baseline_created_at):
             "Run: pip install openai"
         )
 
-    base_url = os.environ.get("AI_BASE_URL", "http://sushi.it.ilstu.edu:8080/v1")
+    base_url = os.environ.get("AI_BASE_URL", "http://sushi.it.ilstu.edu:8080/api")
     api_key = os.environ.get("AI_API_KEY", "sushi")
     model = os.environ.get("AI_MODEL", "qwen3-vl:235b")
 
