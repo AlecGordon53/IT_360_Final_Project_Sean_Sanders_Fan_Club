@@ -49,14 +49,16 @@ This project involves us creating a Linux based forensics tool that monitors fil
 
 ### Install dependencies
 ```bash
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ### AI Configuration (optional)
-The tool defaults to the school's Sushi AI server (`http://sushi.it.ilstu.edu:8080/v1`) using the `qwen3-vl:235b` model. To override these defaults, set environment variables before running:
+The tool defaults to the school's Sushi AI server (`http://sushi.it.ilstu.edu:8080/api`) using the `qwen3-vl:235b` model. To override these defaults, set environment variables before running:
 
 ```bash
-export AI_BASE_URL="http://sushi.it.ilstu.edu:8080/v1"
+export AI_BASE_URL="http://sushi.it.ilstu.edu:8080/api"
 export AI_MODEL="qwen3-vl:235b"
 export AI_API_KEY="your-key-if-required"
 ```

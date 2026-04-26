@@ -23,6 +23,10 @@ def save_baseline(scan_data, output_path=DEFAULT_BASELINE_FILE):
         "files": scan_data,
     }
 
+    # If a previous baseline exists, make it writable before overwriting
+    if os.path.exists(output_path):
+        os.chmod(output_path, 0o644)
+
     with open(output_path, "w") as f:
         json.dump(baseline, f, indent=2)
 
